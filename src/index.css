@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface text-on-surface font-body-md antialiased;
+    background-color: #f8f9ff;
+    color: #0f1c2d;
+  }
+
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Neomorphic (Soft UI) utility classes ported from the Stitch design system. */
+  .neo-raised {
+    box-shadow: 8px 8px 16px rgba(0, 61, 155, 0.08),
+      -8px -8px 16px rgba(255, 255, 255, 0.9);
+  }
+
+  .neo-pressed {
+    box-shadow: inset 4px 4px 8px rgba(0, 61, 155, 0.08),
+      inset -4px -4px 8px rgba(255, 255, 255, 0.9);
+  }
+
+  .neo-inset {
+    box-shadow: inset 2px 2px 5px rgba(0, 61, 155, 0.06),
+      inset -2px -2px 5px rgba(255, 255, 255, 0.8);
+  }
+
+  .neo-sunken {
+    box-shadow: inset 4px 4px 8px rgba(11, 86, 208, 0.15),
+      inset -4px -4px 8px rgba(255, 255, 255, 0.9);
+  }
+
+  .neo-surface-transition {
+    transition: all 0.2s ease-in-out;
+  }
+
+  .neo-surface-transition:active {
+    box-shadow: inset 4px 4px 8px rgba(0, 61, 155, 0.08),
+      inset -4px -4px 8px rgba(255, 255, 255, 0.9);
+    transform: translateY(1px);
+  }
+
+  .neo-interactive {
+    transition: all 0.25s ease-in-out;
+  }
+
+  .neo-interactive:hover {
+    transform: translateY(-2px);
+    box-shadow: 12px 12px 20px rgba(11, 86, 208, 0.15),
+      -12px -12px 20px rgba(255, 255, 255, 0.9);
+  }
+
+  .neo-interactive:active {
+    transform: translateY(0);
+    box-shadow: inset 4px 4px 8px rgba(11, 86, 208, 0.2),
+      inset -4px -4px 8px rgba(255, 255, 255, 0.9);
+  }
+
+  .glass-overlay {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+  }
+}
+
+/* ---- Bubbly neomorphic motion ---- */
+
+/* Light wobble — a subtle settle on tap/hover of soft-UI elements. */
+@keyframes neo-jiggle {
+  0% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-2px) scale(1.01); }
+  70% { transform: translateY(0) scale(0.998); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+/* Bubbly entrance — soft overshoot as a section scrolls into view. */
+@keyframes neo-pop {
+  0% { opacity: 0; transform: translateY(28px) scale(0.94); }
+  55% { opacity: 1; transform: translateY(-6px) scale(1.015); }
+  78% { transform: translateY(2px) scale(0.995); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Idle floating bob for accent graphics. */
+@keyframes neo-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Drop-in for the menu panel. */
+@keyframes neo-drop {
+  0% { opacity: 0; transform: translateY(-12px) scale(0.96); }
+  60% { opacity: 1; transform: translateY(3px) scale(1.01); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.animate-jiggle {
+  animation: neo-jiggle 0.6s ease-in-out;
+}
+
+.animate-float {
+  animation: neo-float 4s ease-in-out infinite;
+}
+
+.animate-drop {
+  animation: neo-drop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Reveal-on-scroll wrapper (paired with the <Reveal> component). */
+.reveal {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.reveal.is-visible {
+  animation: neo-pop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Animated metallic sweep for the loader wordmark. */
+@keyframes adk-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.adk-shimmer {
+  background: linear-gradient(100deg, #ffffff 35%, #8bceff 50%, #ffffff 65%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: adk-shimmer 2.4s linear infinite;
+}
+
+/* Bubbly hover/press for interactive soft cards. */
+.jiggle-hover {
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.jiggle-hover:hover {
+  animation: neo-jiggle 0.4s ease-in-out;
+}
+
+.jiggle-hover:active {
+  animation: none;
+  transform: scale(0.99);
+}
